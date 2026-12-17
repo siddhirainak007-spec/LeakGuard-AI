@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block title %}Add Data Source - LeakGuard AI{% endblock %}
+{% block content %}
+<main class="upload-page">
+  <section class="upload-card">
+    <span class="upload-icon">📄</span>
+    <h1>Upload Subscription Statement</h1>
+    <p>Upload your bank, card, or subscription statement as a CSV or PDF. LeakGuard AI will analyze your transaction patterns using the Random Forest Machine Learning model.</p>
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+      <label class="file-picker" for="statement" id="filePickerLabel">
+        <strong id="filePickerTitle">Choose a CSV or PDF file</strong>
+        <small id="filePickerSubtitle">CSV or PDF · Maximum file size: 10 MB</small>
+      </label>
+      <input id="statement" name="statement" type="file" accept=".csv,.pdf,text/csv,application/pdf" required onchange="handleFileSelect(this)" />
+      <button class="topbar-add" type="submit" id="submitBtn">Upload Statement</button>
+    </form>
+
+    <div style="margin: 16px 0; text-align: center; color: #64748b; font-size: 0.8rem; position: relative;">
+      <span style="background: #0b1929; padding: 0 10px;">— OR —</span>
+    </div>
+
+    <a href="{{ url_for('load_sample_data') }}" style="display: block; width: 100%; text-align: center; padding: 12px; background: linear-gradient(135deg, #6342d8, #4f46e5); color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 4px 14px rgba(99, 66, 216, 0.4);">
+      ⚡ Load Sample Data with 1-Click
+    </a>
+    
+    <div style="margin-top: 20px; padding: 12px; background: rgba(99, 66, 216, 0.1); border: 1px dashed rgba(139, 92, 246, 0.4); border-radius: 6px; font-size: 0.8rem; color: #a5b4fc; text-align: left;">
+      <strong>💡 Sample statements ready on your machine:</strong><br/>
+      • <code>Downloads/sample_statement.csv</code> (Directly in your Downloads folder)<br/>
+      • <code>Downloads/sample_statement.pdf</code> (Directly in your Downloads folder)<br/>
+      <small style="color: #94a3b8;">Contains monthly & yearly subscriptions, price changes, unused trials, and normal expenses.</small>
+    </div>
+  </section>
+</main>
+
+<script>
+function handleFileSelect(input) {
+  if (input.files && input.files[0]) {
+    var fileName = input.files[0].name;
+    document.getElementById("filePickerTitle").textContent = "Selected: " + fileName;
+    document.getElementById("filePickerSubtitle").textContent = (input.files[0].size / 1024).toFixed(1) + " KB · Click to change file";
+    document.getElementById("filePickerLabel").style.borderColor = "#8b5cf6";
+    document.getElementById("filePickerLabel").style.background = "rgba(139, 92, 246, 0.15)";
+  }
+}
+</script>
+{% endblock %}

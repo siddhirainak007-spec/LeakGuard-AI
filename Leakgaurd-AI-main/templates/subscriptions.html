@@ -1,0 +1,212 @@
+{% extends "layout.html" %}
+{% block title %}Subscriptions - LeakGuard AI{% endblock %}
+{% block content %}
+<section class="feature-page subscriptions-feature-page">
+  {% set active_page = 'subscriptions' %}{% include "_app_sidebar.html" %}
+<main class="subscriptions-page">
+  <header class="subscriptions-header"><h1>Subscriptions</h1><p>Manage and review all your subscriptions.</p></header>
+  <section class="subscriptions-workspace">
+    <div class="subscriptions-toolbar">
+      <div class="subscription-filters">
+
+    <button id="filter-all" class="is-active">
+        All ({{ subscriptions|length }})
+    </button>
+
+    <button id="filter-active">
+        Active
+    </button>
+
+    <button id="filter-price">
+        Price Hikes ({{ dashboard.price_increases }})
+    </button>
+
+    <button id="filter-unused">
+        Unused ({{ dashboard.unused_subscriptions }})
+    </button>
+
+</div>
+    <div class="subscription-search">
+
+    <input
+        type="text"
+        id="subscriptionSearch"
+        placeholder="Search subscriptions..."
+    >
+
+    <span>⌕</span>
+
+</div>
+    <button class="filter-button" aria-label="Filter">⚑</button></div>
+    <div class="full-subscription-table">
+      <div class="full-row full-table-head"><span>Subscription</span><span>Category</span><span>Amount</span><span>Billing Cycle</span><span>Next Billing</span><span>Status</span><span>Action</span></div>
+      {% for sub in subscriptions %}
+
+<div class="full-row"
+     data-merchant="{{ sub.merchant|lower }}"
+     data-category="{{ sub.category|lower }}"
+     data-status="{{ sub.status|lower }}"
+     data-price="{{ sub.price_changed|string|lower }}"
+     data-amount="{{ sub.amount }}">
+
+    <span>
+        <b class="service">
+            {{ sub.merchant[0] }}
+        </b>
+
+        <strong>{{ sub.merchant }}</strong>
+
+        <small class="ml-tag" title="Classified by {{ sub.ml_algorithm|default('Random Forest') }} with {{ sub.ml_confidence|default(sub.confidence)|round(1) }}% prediction confidence">
+            🤖 {{ sub.ml_algorithm|default('Random Forest') }} • {{ sub.ml_confidence|default(sub.confidence)|round(1) }}%
+        </small>
+    </span>
+
+    <span>{{ sub.category }}</span>
+
+    <span>
+        <strong>₹{{ "%.2f"|format(sub.amount) }}</strong>
+
+        {% if sub.price_changed %}
+        <small class="up">
+            +₹{{ "%.2f"|format(sub.price_increase) }} ↑
+        </small>
+        {% endif %}
+    </span>
+
+    <span>{{ sub.frequency }}</span>
+
+    <span>{{ sub.last_payment }}</span>
+
+    <span>
+
+        {% if sub.price_changed %}
+            <mark class="price">Price Hike</mark>
+
+        {% elif sub.status == "Unused" %}
+            <mark class="unused">Unused</mark>
+
+        {% else %}
+            <mark class="active-status">Active</mark>
+
+        {% endif %}
+
+        <span class="ml-confidence-badge" title="Model prediction confidence">{{ sub.ml_confidence|default(sub.confidence)|round(1) }}% ML</span>
+
+    </span>
+
+    <a href="{{ url_for('subscription_details', merchant=sub.merchant) }}">
+        <button type="button">Review</button>
+    </a>
+
+</div>
+
+{% endfor %}
+    </div>
+  </section>
+</main>
+</section>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("subscriptionSearch");
+
+    const rows = document.querySelectorAll(".full-row:not(.full-table-head)");
+
+    // -------------------------
+    // SEARCH
+    // -------------------------
+
+    searchInput.addEventListener("keyup", function () {
+
+        const searchValue = this.value.trim().toLowerCase();
+
+        rows.forEach(row => {
+
+            const merchant = row.dataset.merchant;
+
+            const category = row.dataset.category;
+
+            if (
+                merchant.includes(searchValue) ||
+                category.includes(searchValue)
+            ) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+
+    // ===================================
+    // ADD STEP 3 HERE
+    // ===================================
+
+    const filterButtons = document.querySelectorAll(".subscription-filters button");
+
+    function setActiveButton(button) {
+        filterButtons.forEach(btn => btn.classList.remove("is-active"));
+        button.classList.add("is-active");
+    }
+
+    document.getElementById("filter-all").addEventListener("click", function () {
+
+        setActiveButton(this);
+
+        rows.forEach(row => {
+            row.style.display = "";
+        });
+
+    });
+
+    document.getElementById("filter-active").addEventListener("click", function () {
+
+        setActiveButton(this);
+
+        rows.forEach(row => {
+
+            row.style.display =
+                row.dataset.status === "active"
+                    ? ""
+                    : "none";
+
+        });
+
+    });
+
+    document.getElementById("filter-price").addEventListener("click", function () {
+
+        setActiveButton(this);
+
+        rows.forEach(row => {
+
+            row.style.display =
+                row.dataset.price === "true"
+                    ? ""
+                    : "none";
+
+        });
+
+    });
+
+    document.getElementById("filter-unused").addEventListener("click", function () {
+
+        setActiveButton(this);
+
+        rows.forEach(row => {
+
+            row.style.display =
+                row.dataset.status === "unused"
+                    ? ""
+                    : "none";
+
+        });
+
+    });
+
+});
+
+</script>
+{% endblock %}

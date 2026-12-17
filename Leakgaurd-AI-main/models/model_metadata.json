@@ -1,0 +1,52 @@
+{
+  "model_name": "Random Forest Classifier",
+  "algorithm": "RandomForestClassifier",
+  "pipeline_steps": [
+    "SimpleImputer(strategy='median')",
+    "RandomForestClassifier"
+  ],
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 10,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "feature_names": [
+    "transaction_count",
+    "avg_gap_days",
+    "gap_std_days",
+    "avg_amount",
+    "amount_cv",
+    "amount_trend_pct",
+    "keyword_match"
+  ],
+  "feature_importances": {
+    "transaction_count": 0.206,
+    "avg_gap_days": 0.0865,
+    "gap_std_days": 0.1893,
+    "avg_amount": 0.0151,
+    "amount_cv": 0.2605,
+    "amount_trend_pct": 0.0742,
+    "keyword_match": 0.1683
+  },
+  "metrics": {
+    "test_accuracy": 0.9968,
+    "test_precision": 0.9915,
+    "test_recall": 1.0,
+    "test_f1": 0.9957,
+    "confusion_matrix": [
+      [
+        190,
+        1
+      ],
+      [
+        0,
+        117
+      ]
+    ],
+    "train_samples": 892,
+    "test_samples": 308
+  },
+  "trained_at": "2026-11-13T11:34:41.137350"
+}

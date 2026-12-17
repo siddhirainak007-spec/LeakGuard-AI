@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Login - LeakGuard AI{% endblock %}
+{% block topbar %}{% endblock %}
+{% block content %}
+<main class="auth-split">
+  <a class="auth-site-brand" href="{{ url_for('home') }}"><span>LG</span>LeakGuard AI</a>
+  <section class="split-panel panel-form">
+    <div class="panel-brand"><span class="brand-mark">LG</span><span class="brand-name">LeakGuard AI</span></div>
+    <div class="panel-copy"><h1>Welcome back!</h1><p class="panel-subtitle">Sign in to manage subscriptions and keep your spending on track.</p></div>
+    <form method="post" action="{{ url_for('login') }}" class="auth-form">
+      <label><span>Email</span><input id="email" name="email" type="email" placeholder="Enter your email address" required /></label>
+      <label><span>Password</span><input id="password" name="password" type="password" placeholder="Enter your password" required /></label>
+      <div class="password-helper"><a href="#">Forgot password?</a></div>
+      <button type="submit" class="btn btn-primary full-width">Log in</button>
+    </form>
+    <p class="form-footer">Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+  </section>
+</main>
+{% endblock %}
