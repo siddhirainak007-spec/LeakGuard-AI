@@ -265,10 +265,3 @@ Accepts a JSON payload of transactions and returns ML classifications:
 3. **Privacy**: LeakGuard AI never transmits raw banking transactions to external model providers. All feature extraction and Random Forest inference run locally on the server.
 
 ---
-
-## 👥 Team
-**TechNova**
-- Prajakta Patil
-- Dipesh Shinde
-- Jaanvi Patil
-- Jayesh Patil
